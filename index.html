@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rinci Struk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        </div>
+        <div>
+          <h1>Rinci Struk</h1>
+          <p>Foto Struk, Langsung Rinci</p>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Navigasi utama">
+        <button class="tab active" type="button">Pindai Struk</button>
+        <button class="tab" type="button">Riwayat Rekap</button>
+        <button class="tab" type="button">Laporan</button>
+        <button class="tab" type="button">Split Bill</button>
+        <button class="tab" type="button">BMC</button>
+      </nav>
+    </header>
+
+    <section class="content">
+      <div class="step-heading">
+        <h2>1. Foto Struk</h2>
+        <span class="pill">Tanpa struk</span>
+      </div>
+      <p class="muted">Baris yang disorot menunjukkan item yang sedang dipilih.</p>
+
+      <label class="upload-box" id="uploadBox" for="receiptInput">
+        <input id="receiptInput" type="file" accept="image/*" hidden>
+        <img id="receiptPreview" alt="Pratinjau struk" hidden>
+        <div class="upload-copy" id="uploadCopy">
+          <strong>Pembelian tanpa struk.</strong>
+          <span>Isi barang, jumlah, dan harga di sebelah kanan.</span>
+        </div>
+      </label>
+
+      <button class="secondary-button" id="otherReceipt" type="button">Foto Struk Lain</button>
+
+      <div class="step-heading result-heading">
+        <h2>2. Hasil Rincian</h2>
+        <span class="pill">Dapat diedit langsung</span>
+      </div>
+      <p class="muted">Ubah nama, jumlah, harga, atau kategori di baris mana pun.</p>
+
+      <section class="receipt-card">
+        <div class="meta-row">
+          <label class="meta-field">
+            <span>Toko</span>
+            <input id="storeName" type="text" placeholder="-">
+          </label>
+          <label class="meta-field date-field">
+            <span>Tanggal</span>
+            <input id="receiptDate" type="text" value="23 Des 2026">
+          </label>
+          <label class="meta-field time-field">
+            <span>Jam</span>
+            <input id="receiptTime" type="text" placeholder="-">
+          </label>
+          <label class="meta-field payer-field">
+            <span>Bayar</span>
+            <select id="payer">
+              <option value="">-</option>
+              <option>Anda</option>
+              <option>Teman 1</option>
+              <option>Teman 2</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="number-col">#</th>
+                <th>Barang</th>
+                <th>Kategori</th>
+                <th>Qty</th>
+                <th>Harga</th>
+                <th>Jumlah</th>
+              </tr>
+            </thead>
+            <tbody id="itemRows"></tbody>
+          </table>
+        </div>
+
+        <div class="totals">
+          <div class="subtotal-row"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
+          <label class="tax-row">
+            <span><input id="taxToggle" type="checkbox"> Tambahkan PPN 11%</span>
+            <strong id="taxAmount">Rp 0</strong>
+          </label>
+          <div class="total-row"><span>Total Akhir</span><strong id="grandTotal">Rp 0</strong></div>
+        </div>
+
+        <div class="actions">
+          <button class="secondary-button" id="addItem" type="button">+ Tambah Item</button>
+          <button class="primary-button" id="saveReceipt" type="button">Simpan ke Rekap</button>
+          <button class="secondary-button" id="shareText" type="button">Salin Teks (Share WA)</button>
+        </div>
+        <div class="actions actions-secondary">
+          <button class="secondary-button" id="copyCsv" type="button">Salin CSV</button>
+          <button class="secondary-button" id="splitBill" type="button">Split Patungan</button>
+        </div>
+        <p class="footnote">Struk umumnya sudah memuat PPN di harga barang. Aktifkan PPN hanya jika struk menambahkannya terpisah.</p>
+      </section>
+    </section>
+
+    <button class="floating-add" id="floatingAdd" type="button" aria-label="Tambah item">+</button>
+  </main>
+
+  <dialog id="splitDialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h3>Split Patungan</h3>
+        <button class="dialog-close" value="cancel" aria-label="Tutup">×</button>
+      </div>
+      <label>Jumlah orang
+        <input id="peopleCount" type="number" min="1" value="2">
+      </label>
+      <div class="split-result" id="splitResult">Rp 0 per orang</div>
+      <button class="primary-button" id="calculateSplit" type="button">Hitung</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
